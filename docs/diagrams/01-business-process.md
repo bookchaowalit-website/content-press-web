@@ -8,22 +8,25 @@ Last reviewed: 2026-11-28 · commit `9769109`
 
 ```mermaid
 flowchart LR
-  AUTHOR["owner/AI แก้โค้ด"] --> CI["CI: lint, typecheck, tests, build, security scan"]
-  CI --> DEPLOY["Vercel production (CLI; push main ไม่ deploy [ต้องยืนยัน])"]
+  AUTHOR["owner/AI แก้โค้ด"] --> PR["push / PR"]
+  PR --> CI["CI: lint, typecheck, tests, build, security scan (ไม่ deploy)"]
+  OWNER["owner รัน Vercel CLI (ล่าสุดที่บันทึก 1042baa ยังไม่มี App shell/Undo)"] --> DEPLOY["Vercel production [ต้องยืนยัน: Git link และเวอร์ชันที่รันจริง]"]
   VISITOR["ผู้เยี่ยมชม"] --> PAGE["หน้า / (App shell, client component)"]
   DEPLOY --> PAGE
   PAGE --> LOAD["อ่าน localStorage press-v1 ผ่าน parseItems"]
-  LOAD -->|"ไม่มี หรือข้อมูลเสีย หรือ storage ถูกบล็อก"| SEED["ใช้ตัวอย่าง 2 รายการ"]
-  LOAD -->|ok| LIST["รายการ clip + จำนวน"]
+  LOAD -->|"ไม่มี, JSON อ่านไม่ได้/ไม่ใช่ array, หรือ storage ถูกบล็อก"| SEED["ใช้ตัวอย่าง 2 รายการ"]
+  LOAD -->|"array (รายการผิดรูปถูกกรองทิ้ง; ผิดหมดได้รายการว่าง)"| LIST["รายการ clip + จำนวน"]
   SEED --> LIST
   LIST --> ADD["เพิ่ม mention (ต้องมี title; detail ว่าง = No detail added)"]
   LIST --> SEARCH["ค้นหา title/detail/status + กรองสถานะ"]
   LIST --> REMOVE["ลบ + Undo ไม่กี่วินาที"]
+  REMOVE --> UNDO["Undo: คืนรายการ"]
   ADD --> SAVE["writeStored: อ่านรายการล่าสุดแล้วเขียนทันที"]
   REMOVE --> SAVE
-  SAVE -->|"storage เต็ม/บล็อก"| NOTE["แสดงข้อความแดงว่าบันทึกไม่ได้ จะหายหลัง reload"]
+  SAVE -->|"เขียนไม่สำเร็จ (add/remove): ไม่มีข้อความเตือน"| MEM["รายการอยู่บนหน้าจอเท่านั้น หายหลัง reload"]
+  UNDO -->|"เขียนไม่สำเร็จ"| NOTE["แสดงข้อความแดงว่าบันทึกไม่ได้ (เฉพาะเส้นทาง Undo)"]
   SAVE --> LIST
-  PAGE -->|error| SENTRY["Sentry (ถ้ามี DSN, ตัดข้อมูลส่วนตัว)"]
+  PAGE -->|error| SENTRY["Sentry (ถ้ามี DSN; beforeSend ลบ request/user/breadcrumbs/extra, เก็บเฉพาะ contexts ของแพลตฟอร์ม, ตัด ?query/#hash ในข้อความ/ชื่อไฟล์/transaction)"]
   CLIENT["MCP client"] --> MCP["POST /api/mcp: list_mentions, get_mention (เฉพาะตัวอย่าง 2 รายการ)"]
 ```
 
@@ -33,7 +36,7 @@ Sources: `lib/press.ts`, `lib/use-stored-state.ts`, `app/page.tsx`, `app/api/mcp
 
 ## To-Be
 
-ไม่มี To-Be ที่เขียนไว้ (`PRODUCT.md` ระบุเฉพาะสิ่งที่ไม่ทำ และบันทึกข้อจำกัดที่รู้ว่า "frozen 2026-11-20")
+ยังไม่มี To-Be ของตัวผลิตภัณฑ์ แต่มีเป้าหมายด้าน deploy ที่บันทึกไว้ (D9: owner เชื่อม Vercel Git กับรีโปนี้; สถานะการดำเนินการ [ต้องยืนยัน]) (`PRODUCT.md` ระบุเฉพาะสิ่งที่ไม่ทำ และบันทึกข้อจำกัดที่รู้ว่า "frozen 2026-11-20")
 
 ## Gap
 
