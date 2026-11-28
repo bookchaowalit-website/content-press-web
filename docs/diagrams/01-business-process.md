@@ -10,7 +10,7 @@ Last reviewed: 2026-11-28 · commit `9769109`
 flowchart LR
   AUTHOR["owner/AI แก้โค้ด"] --> PR["push / PR"]
   PR --> CI["CI: lint, typecheck, tests, build, security scan (ไม่ deploy)"]
-  OWNER["owner รัน Vercel CLI (ล่าสุดที่บันทึก 1042baa ยังไม่มี App shell/Undo)"] --> DEPLOY["Vercel production [ต้องยืนยัน: Git link และเวอร์ชันที่รันจริง]"]
+  PR -->|"Vercel Git link deploy บน push main (ตรวจ 2026-11-28; ไม่รอ CI)"| DEPLOY["Vercel production; production = main HEAD 3bbca9c (deploy ผ่าน Vercel Git)"]
   VISITOR["ผู้เยี่ยมชม"] --> PAGE["หน้า / (App shell, client component)"]
   DEPLOY --> PAGE
   PAGE --> LOAD["อ่าน localStorage press-v1 ผ่าน parseItems"]
@@ -32,18 +32,18 @@ flowchart LR
 
 Sources: `lib/press.ts`, `lib/use-stored-state.ts`, `app/page.tsx`, `app/api/mcp/route.ts`, `lib/sentry.ts`, `.github/workflows/ci.yml`, `README.md`, `PRODUCT.md`
 
-หมายเหตุ: ไม่มี lock ข้ามแท็บ (สองแท็บบันทึกพร้อมกันอาจเสียหนึ่งการบันทึก, `PRODUCT.md` §Known limits). `PRODUCT.md` (2026-10-23) ระบุว่า Vercel Git link ชี้รีโปเก่า ไม่ deploy จาก push main: สถานะปัจจุบัน [ต้องยืนยัน]. MCP ไม่เห็น mention ที่เพิ่มในเบราว์เซอร์
+หมายเหตุ: ไม่มี lock ข้ามแท็บ (สองแท็บบันทึกพร้อมกันอาจเสียหนึ่งการบันทึก, `PRODUCT.md` §Known limits). `PRODUCT.md` (2026-10-23) ระบุว่า Vercel Git link ชี้รีโปเก่า ไม่ deploy จาก push main แต่ตรวจ Vercel API 2026-11-28 แล้ว Git link ชี้ repo นี้ production branch `main` และ production = main HEAD 3bbca9c (deploy ผ่าน Vercel Git). MCP ไม่เห็น mention ที่เพิ่มในเบราว์เซอร์
 
 ## To-Be
 
-ยังไม่มี To-Be ของตัวผลิตภัณฑ์ แต่มีเป้าหมายด้าน deploy ที่บันทึกไว้ (D9: owner เชื่อม Vercel Git กับรีโปนี้; สถานะการดำเนินการ [ต้องยืนยัน]) (`PRODUCT.md` ระบุเฉพาะสิ่งที่ไม่ทำ และบันทึกข้อจำกัดที่รู้ว่า "frozen 2026-11-20")
+ยังไม่มี To-Be ของตัวผลิตภัณฑ์ แต่มีเป้าหมายด้าน deploy ที่บันทึกไว้ (D9: owner เชื่อม Vercel Git กับรีโปนี้; ทำแล้ว ตรวจ 2026-11-28) (`PRODUCT.md` ระบุเฉพาะสิ่งที่ไม่ทำ และบันทึกข้อจำกัดที่รู้ว่า "frozen 2026-11-20")
 
 ## Gap
 
 | ID | As-Is → To-Be | Status | Owner | Evidence |
 |---|---|---|---|---|
 | G1 | ไม่มี To-Be ของกระบวนการ → owner กำหนดว่าจะเป็น press desk จริง (เก็บข้อมูลฝั่ง server, media kit) หรือคงเป็นเดโม | decide | owner | ไม่มีใน `PRODUCT.md` / `specs/` |
-| G2 | push main ไม่ deploy (Vercel Git link ชี้รีโปเก่า) → ผูก Vercel Git | decide | owner | `PRODUCT.md` §Live URL and deploy state (D9) |
+| G2 | push main ไม่ deploy (Vercel Git link ชี้รีโปเก่า) → ผูก Vercel Git | done | owner | `PRODUCT.md` §Live URL and deploy state (D9); Vercel API 2026-11-28: project `bookchaowalit-press-frontend` Git link → `bookchaowalit-website/content-press-web`, production branch `main` |
 
 ## Open questions
 
