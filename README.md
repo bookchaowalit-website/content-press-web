@@ -5,7 +5,7 @@ A browser-only clipping desk for press mentions on the shared App shell (see `AP
 with a few seconds of Undo. It starts with two example mentions (marked as examples, not real coverage) and is
 kept in this browser's localStorage (`press-v1`, unchanged, so saved clippings still load).
 
-Live: https://press.bookchaowalit.com (deployed by Vercel CLI; it can lag `main`, see `PRODUCT.md`).
+Live: https://press.bookchaowalit.com (Vercel project Git-linked to `main`, a push to `main` starts a deploy; see `PRODUCT.md`).
 
 ## What it does not do
 

@@ -40,12 +40,10 @@ A portfolio visitor who wants to see a small record-keeping desk for mentions an
 ## Live URL and deploy state
 
 - Live: https://press.bookchaowalit.com (HTTP 200 on 2026-10-23).
-- The Vercel project `bookchaowalit-press-frontend` is deployed only by CLI (last production 2026-10-23, CLI deploy
-  of commit 1042baa, the Next 16.4.2 security patch) and its Git link names the old repository
-  `bookchaowalit/bookchaowalit-press-frontend`, so a push to `main` does not deploy. The live site lags `main`
-  (no Sentry, template MCP route) until the owner reconnects Vercel Git to this repository (owner action D9).
-  `NEXT_PUBLIC_SENTRY_DSN` is already set on the Vercel project (Sentry project `content-press-web`, org
-  `personal-yu0`).
+- The Vercel project `bookchaowalit-press-frontend` is Git-linked to this repository with production branch `main`, so
+  a push to `main` deploys (verified 2026-11-28 via the Vercel API). Production was at `main` HEAD 3bbca9c on that
+  date (last deploy made via Vercel Git). CI and the Vercel deploy run separately. `NEXT_PUBLIC_SENTRY_DSN` is already
+  set on the Vercel project (Sentry project `content-press-web`, org `personal-yu0`).
 
 ## Boundaries
 
